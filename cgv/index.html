@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="fr" data-style="pop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conditions générales de vente · Web de Quartier</title>
+<link rel="canonical" href="https://webdequartier.fr/cgv/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Web de Quartier">
+<meta property="og:url" content="https://webdequartier.fr/cgv/">
+<meta property="og:title" content="Web de Quartier · Vos avis Google et votre site, sans y passer vos soirées">
+<meta property="og:description" content="Réponse à vos avis Google, fiche tenue à jour et site web pour garages, artisans, coiffeurs et restaurants. Essai à 49 €, sans engagement.">
+<meta property="og:image" content="https://webdequartier.fr/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2d3a6b">
+<meta name="description" content="Conditions générales de vente de Web de Quartier : gestion des avis Google, fiche d&#x27;établissement et création de sites pour professionnels.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plaque: #22408c;      /* bleu émaillé des plaques de rue */
+    --plaque-fonce: #182f69;
+    --email: #2e6b3f;       /* vert du cadre de plaque */
+    --encre: #1a1f2b;
+    --papier: #fafaf7;
+    --gris: #5b6170;
+    --trait: #d9dbe1;
+    --etoile: #f2b01e;
+    --rayon: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Barlow", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--encre);
+    background: var(--papier);
+  }
+  h1, h2, h3 {
+    font-family: "Barlow Condensed", "Barlow", sans-serif;
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0 0 .5em;
+  }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -.01em; }
+  h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.6rem; }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  a { color: var(--plaque); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--etoile); outline-offset: 3px; }
+  .conteneur { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* En-tête : le logo est une plaque de rue */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 250, 247, .94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--trait);
+  }
+  .barre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
+  .plaque {
+    display: inline-block;
+    background: var(--plaque);
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px;
+    text-decoration: none;
+    box-shadow: 0 1px 0 var(--plaque-fonce);
+  }
+  .plaque span {
+    display: block;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    padding: .15rem .75rem .2rem;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--encre); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--plaque); }
+  .tel {
+    font-weight: 600; text-decoration: none; color: var(--plaque);
+    white-space: nowrap;
+  }
+
+  /* Boutons */
+  .btn {
+    display: inline-block;
+    font: 600 1.05rem "Barlow", sans-serif;
+    padding: .8rem 1.3rem;
+    border-radius: var(--rayon);
+    text-decoration: none;
+    border: 2px solid var(--plaque);
+  }
+  .btn-plein { background: var(--plaque); color: #fff; }
+  .btn-plein:hover { background: var(--plaque-fonce); border-color: var(--plaque-fonce); }
+  .btn-vide { color: var(--plaque); background: transparent; }
+  .btn-vide:hover { background: #fff; }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 4rem; }
+  .hero-grille { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items: center; }
+  .hero p.intro { font-size: 1.3rem; color: var(--gris); }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+
+  /* La fiche d'avis, objet central de la page */
+  .fiche {
+    background: #fff;
+    border: 1px solid var(--trait);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem 1.5rem;
+    box-shadow: 0 18px 40px -24px rgba(26, 31, 43, .45);
+    font-size: 1rem;
+  }
+  .fiche-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+  .fiche-tete strong { font-size: 1.15rem; }
+  .fiche-tete small { color: var(--gris); }
+  .avis { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; }
+  .pastille {
+    width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    background: #e7e9ef; color: var(--gris);
+    display: grid; place-items: center; font-weight: 600;
+  }
+  .etoiles { color: var(--etoile); letter-spacing: .1em; font-size: 1.05rem; }
+  .etoiles .vide { color: #d0d3da; }
+  .avis-meta { color: var(--gris); font-size: .9rem; }
+  .avis p { margin: .35rem 0 0; }
+  .reponse {
+    margin: 1.1rem 0 0 3.2rem;
+    padding: .9rem 1rem;
+    background: #eef2fb;
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+  }
+  .reponse b { display: block; font-size: .9rem; color: var(--plaque); margin-bottom: .2rem; }
+  .reponse p { margin: 0; }
+  .sans-reponse {
+    margin: 1.1rem 0 0 3.2rem;
+    color: #a2362b; font-weight: 600; font-size: .95rem;
+  }
+  .note-exemple { color: var(--gris); font-size: .85rem; margin: .8rem 0 0; }
+
+  /* Le seul mouvement de la page : la réponse arrive */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reponse { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+    .js .reponse.visible { opacity: 1; transform: none; }
+    .js .sans-reponse { transition: opacity .3s ease; }
+    .js .sans-reponse.cache { opacity: 0; }
+  }
+  .sans-reponse.parti { display: none; }
+
+  /* Sections */
+  section { padding: 4.5rem 0; }
+  section + section { border-top: 1px solid var(--trait); }
+  .chapeau { font-size: 1.2rem; color: var(--gris); }
+
+  .colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2rem; }
+  .colonnes h3 { color: var(--plaque); }
+  .colonnes p { font-size: 1.05rem; }
+
+  /* Déroulé : c'est une vraie séquence, d'où les numéros */
+  .etapes { list-style: none; counter-reset: e; padding: 0; margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .etapes li { counter-increment: e; padding-top: 1rem; border-top: 3px solid var(--plaque); }
+  .etapes li::before {
+    content: counter(e);
+    font: 700 2.2rem/1 "Barlow Condensed", sans-serif;
+    color: var(--plaque);
+    display: block; margin-bottom: .4rem;
+  }
+  .etapes strong { display: block; font-size: 1.15rem; }
+  .etapes span { color: var(--gris); font-size: 1rem; }
+
+  /* Tarifs */
+  .tarifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; align-items: stretch; }
+  .offre {
+    border: 1px solid var(--trait);
+    border-radius: 10px;
+    padding: 1.6rem;
+    background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .offre.phare { border: 2px solid var(--plaque); position: relative; }
+  .offre.phare .bandeau {
+    position: absolute; top: -.85rem; left: 1.4rem;
+    background: var(--plaque); color: #fff;
+    font-size: .85rem; font-weight: 600;
+    padding: .15rem .6rem; border-radius: 4px;
+  }
+  .prix { font: 700 3rem/1 "Barlow Condensed", sans-serif; margin: .2rem 0 .1rem; }
+  .prix small { font: 500 1.05rem "Barlow", sans-serif; color: var(--gris); }
+  .offre .pour { color: var(--gris); font-size: 1rem; margin-bottom: 1rem; }
+  .offre ul { padding-left: 1.1rem; margin: 0 0 1.2rem; font-size: 1.02rem; }
+  .offre li { margin-bottom: .35rem; }
+  .offre .btn { margin-top: auto; text-align: center; }
+  .mention { color: var(--gris); font-size: .95rem; margin-top: 1.2rem; }
+
+  .sites { background: #fff; }
+
+  /* Pour qui */
+  .metiers { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; margin: 1.4rem 0 0; }
+  .metiers li { border: 1px solid var(--trait); border-radius: 999px; padding: .35rem .9rem; background: #fff; }
+
+  /* Questions */
+  details { border-bottom: 1px solid var(--trait); padding: 1rem 0; max-width: 760px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; }
+  details p { margin: .6rem 0 0; color: var(--gris); }
+
+  /* Contact */
+  .contact { background: var(--plaque); color: #fff; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #dfe5f5; }
+  .contact .btn-plein { background: #fff; color: var(--plaque); border-color: #fff; }
+  .contact .btn-vide { color: #fff; border-color: #fff; }
+  .contact .btn-vide:hover { background: var(--plaque-fonce); }
+  .contact a:focus-visible { outline-color: #fff; }
+
+  footer { padding: 2.5rem 0 3rem; font-size: .95rem; color: var(--gris); }
+  footer h3 { font-size: 1.2rem; color: var(--encre); }
+  footer p { max-width: none; margin-bottom: .3rem; }
+
+  /* ===== Style D : BD pop (couleurs franches, contours épais) ===== */
+  [data-style="pop"] {
+    --plaque: #4560c9; --plaque-fonce: #3650b3; --etoile: #f0b429;
+    --papier: #fdf8f1; --encre: #23232b; --trait: #23232b; --rayon: 14px;
+  }
+  [data-style="pop"] body { font-family: "Archivo", system-ui, sans-serif; }
+  [data-style="pop"] h1, [data-style="pop"] h2, [data-style="pop"] h3, [data-style="pop"] .prix, [data-style="pop"] .etapes li::before {
+    font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -.02em;
+  }
+  [data-style="pop"] h1 { font-size: clamp(2.6rem, 6.2vw, 4.8rem); }
+  [data-style="pop"] .plaque { background: var(--a2); color: #23232b; border: 2px solid #23232b; border-radius: 14px; box-shadow: 3px 3px 0 #23232b; padding: 0; }
+  [data-style="pop"] .plaque span { border: 0; font-family: "Archivo", sans-serif; font-weight: 800; }
+  [data-style="pop"] .btn { border: 2px solid #23232b; border-radius: 999px; box-shadow: 3px 3px 0 #23232b; }
+  [data-style="pop"] .btn-plein { background: var(--a1); color: #fff; }
+  [data-style="pop"] .btn-vide { background: #fff; color: #23232b; }
+  [data-style="pop"] .fiche, [data-style="pop"] .offre { border: 2px solid #23232b; border-radius: 18px; box-shadow: 4px 4px 0 #23232b; }
+  [data-style="pop"] .offre.phare { background: var(--a1-clair); }
+  [data-style="pop"] .offre.phare .bandeau { background: var(--a2); color: #23232b; border: 2px solid #23232b; border-radius: 999px; }
+  [data-style="pop"] .reponse { background: #fff5dc; border: 2px solid #23232b; border-radius: 12px; }
+  [data-style="pop"] .reponse b, [data-style="pop"] .colonnes h3 { color: var(--a1); }
+  [data-style="pop"] section + section { border-top: 2px solid #23232b; }
+  [data-style="pop"] .metiers li { border: 2px solid #23232b; }
+  [data-style="pop"] .contact { background: var(--a2); color: #23232b; }
+  [data-style="pop"] .contact h2, [data-style="pop"] .contact p { color: #23232b; }
+  [data-style="pop"] .contact .btn-plein { background: #23232b; color: #fff; }
+  [data-style="pop"] .contact .btn-vide { color: #23232b; background: #fff; }
+
+  /* Couleur unique : bleu nuit */
+  [data-style="pop"] { --a1: #2f7a5b; --a2: #cfe6da; --a1-clair: #eaf4ef; --plaque: var(--a1); }
+  [data-style="pop"] { --a1: #2d3a6b; --a2: #d3d8ee; --a1-clair: #eef0f8; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .hero { padding-top: 2.5rem; }
+    .hero-grille, .colonnes, .etapes, .tarifs { grid-template-columns: 1fr; }
+    .hero-grille { gap: 2.5rem; }
+    .reponse, .sans-reponse { margin-left: 0; }
+    .tarifs { gap: 1.8rem; }
+  }
+</style>
+<style>
+  .legal { padding: 3rem 0 4rem; }
+  .legal h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+  .legal h2 { font-size: 1.7rem; margin-top: 2.2rem; }
+  .legal h3 { font-size: 1.3rem; margin-top: 1.4rem; }
+  .legal p, .legal li { max-width: 72ch; }
+  .tableau { overflow-x: auto; margin: 1rem 0 1.4rem; }
+  .legal table { border-collapse: collapse; min-width: 560px; font-size: 1rem; background: #fff; }
+  .legal th, .legal td { border: 2px solid #23232b; padding: .55rem .8rem; text-align: left; vertical-align: top; }
+  .legal th { background: #d3d8ee; }
+</style>
+</head>
+<body>
+<header>
+  <div class="conteneur barre">
+    <a class="plaque" href="/" aria-label="Web de Quartier, retour en haut"><span>Web de Quartier</span></a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/#avis">Avis Google</a></li>
+        <li><a href="/#tarifs-avis">Tarifs</a></li>
+        <li><a href="/#sites">Sites web</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="tel" href="tel:+33769456101">07 69 45 61 01</a>
+  </div>
+</header>
+
+<main id="haut" class="legal"><div class="conteneur">
+<h1>Conditions générales de vente</h1>
+<p>Version du 8 décembre 2026</p>
+<h2>1. Qui sommes-nous</h2>
+<p>Web de Quartier est le nom commercial de Maxime Theroude, entrepreneur individuel (micro-entreprise), 11 rue du Général Fauconnet, 21000 Dijon. SIRET : en cours d'attribution. Contact : <a href="mailto:contact@webdequartier.fr">contact@webdequartier.fr</a>, 07 69 45 61 01.</p>
+<p>Ces conditions s'appliquent à toutes les prestations vendues par Web de Quartier à des clients professionnels (commerçants, artisans, sociétés). Elles ne s'adressent pas aux particuliers.</p>
+<h2>2. Commande</h2>
+<p>Une commande est passée par la signature d'un bon de commande (papier ou électronique), ou par le paiement en ligne d'une offre décrite sur webdequartier.fr. Passer commande vaut acceptation de ces conditions. En cas de différence entre ces conditions et le bon de commande, le bon de commande l'emporte.</p>
+<h2>3. Les prestations</h2>
+<h3>3.1 Gestion des avis et de la fiche Google (abonnement)</h3>
+<div class="tableau"><table><thead><tr><th>Offre</th><th>Prix</th><th>Contenu</th></tr></thead><tbody><tr><td>Essai</td><td>49 € le premier mois</td><td>Le contenu de l'offre Essentiel pendant un mois, puis un bilan</td></tr><tr><td>Essentiel</td><td>79 € par mois</td><td>Réponse à tous les avis publiés sur la fiche, fiche tenue à jour (horaires, services, photos fournies par le client), 2 publications par mois, rapport mensuel d'une page</td></tr><tr><td>Complet</td><td>129 € par mois</td><td>Tout l'Essentiel, kit pour récolter des avis (QR code et jusqu'à 100 SMS par mois), 4 publications par mois, comparaison avec 3 concurrents proches</td></tr></tbody></table></div>
+<p>À la fin du mois d'essai, l'abonnement continue dans l'offre Essentiel, sauf si le client choisit l'offre Complet ou arrête avant la fin du mois d'essai.</p>
+<h3>3.2 Création de site web (paiement unique)</h3>
+<div class="tableau"><table><thead><tr><th>Offre</th><th>Prix</th><th>Contenu</th></tr></thead><tbody><tr><td>Site Essentiel</td><td>99 €</td><td>Une page : prestations, horaires, plan d'accès, avis Google, bouton pour appeler</td></tr><tr><td>Site Pro</td><td>249 €</td><td>3 à 5 pages, photos fournies par le client, formulaire de demande de devis</td></tr><tr><td>Sur mesure</td><td>Sur devis</td><td>Selon le devis accepté</td></tr></tbody></table></div>
+<p>L'hébergement et les petites mises à jour du site coûtent 9 € par mois. Ils sont offerts tant que le client a un abonnement Essentiel ou Complet en cours. Le nom de domaine, s'il est acheté pour le client, est à son nom et à sa charge.</p>
+<h2>4. Prix et paiement</h2>
+<p>Les prix sont en euros. TVA non applicable, article 293 B du Code général des impôts : le prix affiché est le prix payé.</p>
+<p>L'abonnement se paie chaque mois, d'avance, par carte bancaire ou prélèvement SEPA. Le site se paie 50 % à la commande et 50 % à la mise en ligne, par virement ou carte. Une facture est envoyée pour chaque paiement.</p>
+<p>En cas de retard de paiement, des pénalités sont dues de plein droit, au taux de la Banque centrale européenne majoré de 10 points, ainsi qu'une indemnité forfaitaire de 40 € pour frais de recouvrement (articles L441-10 et D441-5 du Code de commerce). Après une relance restée sans effet pendant 15 jours, Web de Quartier peut suspendre ses prestations.</p>
+<h2>5. Durée et arrêt de l'abonnement</h2>
+<p>L'abonnement est sans engagement de durée. Il se renouvelle chaque mois. Le client peut l'arrêter à tout moment par simple email à <a href="mailto:contact@webdequartier.fr">contact@webdequartier.fr</a> : l'arrêt prend effet à la fin du mois déjà payé, sans frais. Aucun mois commencé n'est remboursé.</p>
+<p>Web de Quartier peut aussi arrêter l'abonnement, en prévenant le client par email 30 jours à l'avance.</p>
+<h2>6. Accès à la fiche Google</h2>
+<p>Le client reste propriétaire de sa fiche Google. Il ajoute Web de Quartier comme gestionnaire depuis son propre compte. Web de Quartier ne demande jamais le mot de passe du client. Le client peut retirer cet accès à tout moment. À la fin de l'abonnement, Web de Quartier retire lui-même son accès sous 2 jours ouvrés.</p>
+<h2>7. Comment sont publiées les réponses aux avis</h2>
+<p>Web de Quartier répond aux avis au nom du client, dans le ton convenu avec lui. Les réponses aux avis de 1 à 3 étoiles, et à tout avis qui parle d'un litige, d'une accusation ou d'informations personnelles, sont envoyées au client pour accord avant publication (par SMS ou email). Sans accord du client, la réponse n'est pas publiée.</p>
+<p>Web de Quartier ne publie jamais de faux avis, n'achète pas d'avis, n'offre pas de contrepartie en échange d'un avis et ne demande pas d'avis aux seuls clients satisfaits. Le client s'engage à ne pas le demander.</p>
+<h2>8. Ce que fait le client</h2>
+<p>Le client fournit des informations exactes (horaires, services, prix, photos) et prévient Web de Quartier de tout changement. Il garantit avoir le droit d'utiliser les photos, logos et textes qu'il fournit. Pour l'envoi de SMS de demande d'avis, il fournit seulement les numéros de clients qui ont accepté d'être contactés, et il reste responsable de ce fichier.</p>
+<h2>9. Responsabilité</h2>
+<p>Web de Quartier s'engage à faire son travail avec soin (obligation de moyens). Il ne peut pas garantir un nombre d'avis, une note, un classement dans Google, la suppression d'un avis, ni le fonctionnement des services de Google, qui peut modifier ses règles à tout moment.</p>
+<p>Si sa responsabilité est engagée, elle est limitée aux sommes payées par le client pendant les 12 derniers mois, sauf faute grave ou intentionnelle.</p>
+<h2>10. Site web : livraison et propriété</h2>
+<p>Le délai de mise en ligne est indiqué sur le bon de commande et court à partir de la réception des contenus (textes, photos, logo). Le client a 7 jours après la mise en ligne pour demander des corrections. Une fois le site payé en entier, le client est propriétaire de ses contenus et du site réalisé pour lui ; s'il quitte l'hébergement de Web de Quartier, les fichiers du site lui sont remis.</p>
+<h2>11. Données personnelles</h2>
+<p>Web de Quartier traite les données des clients (coordonnées, factures) pour gérer la relation commerciale. Pour les données des clients du client (avis, numéros de téléphone pour les SMS), Web de Quartier agit uniquement pour le compte du client et selon ses instructions, ne les réutilise pas pour lui-même, ne les vend pas et les supprime à la fin de l'abonnement. Détails : <a href="/confidentialite/">webdequartier.fr/confidentialite/</a>.</p>
+<h2>12. Références</h2>
+<p>Sauf refus écrit du client, Web de Quartier peut citer le nom du client comme référence sur son site.</p>
+<h2>13. Litiges</h2>
+<p>Ces conditions sont soumises au droit français. En cas de désaccord, les parties cherchent d'abord une solution à l'amiable. À défaut, le litige est porté devant le tribunal compétent de Dijon.</p>
+</div></main>
+
+<footer>
+  <div class="conteneur">
+    <h3>Mentions légales</h3>
+    <p>Web de Quartier est le nom commercial de Maxime Theroude, entrepreneur individuel (micro-entreprise). SIRET en cours d'attribution. TVA non applicable, article 293 B du CGI.</p>
+    <p>Adresse : 11 rue du Général Fauconnet, 21000 Dijon. Contact : <a href="mailto:contact@webdequartier.fr">contact@webdequartier.fr</a>, <a href="tel:+33769456101">07 69 45 61 01</a>. Directeur de la publication : Maxime Theroude.</p>
+    <p>Hébergement : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
+    <p>Ce site n'utilise ni cookie ni outil de mesure d'audience.</p>
+  </div>
+</footer>
+</body>
+</html>

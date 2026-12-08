@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="fr" data-style="pop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité · Web de Quartier</title>
+<link rel="canonical" href="https://webdequartier.fr/confidentialite/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Web de Quartier">
+<meta property="og:url" content="https://webdequartier.fr/confidentialite/">
+<meta property="og:title" content="Web de Quartier · Vos avis Google et votre site, sans y passer vos soirées">
+<meta property="og:description" content="Réponse à vos avis Google, fiche tenue à jour et site web pour garages, artisans, coiffeurs et restaurants. Essai à 49 €, sans engagement.">
+<meta property="og:image" content="https://webdequartier.fr/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2d3a6b">
+<meta name="description" content="Comment Web de Quartier utilise et protège vos données. Ce site ne dépose aucun cookie.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plaque: #22408c;      /* bleu émaillé des plaques de rue */
+    --plaque-fonce: #182f69;
+    --email: #2e6b3f;       /* vert du cadre de plaque */
+    --encre: #1a1f2b;
+    --papier: #fafaf7;
+    --gris: #5b6170;
+    --trait: #d9dbe1;
+    --etoile: #f2b01e;
+    --rayon: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Barlow", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--encre);
+    background: var(--papier);
+  }
+  h1, h2, h3 {
+    font-family: "Barlow Condensed", "Barlow", sans-serif;
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0 0 .5em;
+  }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -.01em; }
+  h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.6rem; }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  a { color: var(--plaque); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--etoile); outline-offset: 3px; }
+  .conteneur { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* En-tête : le logo est une plaque de rue */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 250, 247, .94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--trait);
+  }
+  .barre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
+  .plaque {
+    display: inline-block;
+    background: var(--plaque);
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px;
+    text-decoration: none;
+    box-shadow: 0 1px 0 var(--plaque-fonce);
+  }
+  .plaque span {
+    display: block;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    padding: .15rem .75rem .2rem;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--encre); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--plaque); }
+  .tel {
+    font-weight: 600; text-decoration: none; color: var(--plaque);
+    white-space: nowrap;
+  }
+
+  /* Boutons */
+  .btn {
+    display: inline-block;
+    font: 600 1.05rem "Barlow", sans-serif;
+    padding: .8rem 1.3rem;
+    border-radius: var(--rayon);
+    text-decoration: none;
+    border: 2px solid var(--plaque);
+  }
+  .btn-plein { background: var(--plaque); color: #fff; }
+  .btn-plein:hover { background: var(--plaque-fonce); border-color: var(--plaque-fonce); }
+  .btn-vide { color: var(--plaque); background: transparent; }
+  .btn-vide:hover { background: #fff; }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 4rem; }
+  .hero-grille { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items: center; }
+  .hero p.intro { font-size: 1.3rem; color: var(--gris); }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+
+  /* La fiche d'avis, objet central de la page */
+  .fiche {
+    background: #fff;
+    border: 1px solid var(--trait);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem 1.5rem;
+    box-shadow: 0 18px 40px -24px rgba(26, 31, 43, .45);
+    font-size: 1rem;
+  }
+  .fiche-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+  .fiche-tete strong { font-size: 1.15rem; }
+  .fiche-tete small { color: var(--gris); }
+  .avis { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; }
+  .pastille {
+    width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    background: #e7e9ef; color: var(--gris);
+    display: grid; place-items: center; font-weight: 600;
+  }
+  .etoiles { color: var(--etoile); letter-spacing: .1em; font-size: 1.05rem; }
+  .etoiles .vide { color: #d0d3da; }
+  .avis-meta { color: var(--gris); font-size: .9rem; }
+  .avis p { margin: .35rem 0 0; }
+  .reponse {
+    margin: 1.1rem 0 0 3.2rem;
+    padding: .9rem 1rem;
+    background: #eef2fb;
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+  }
+  .reponse b { display: block; font-size: .9rem; color: var(--plaque); margin-bottom: .2rem; }
+  .reponse p { margin: 0; }
+  .sans-reponse {
+    margin: 1.1rem 0 0 3.2rem;
+    color: #a2362b; font-weight: 600; font-size: .95rem;
+  }
+  .note-exemple { color: var(--gris); font-size: .85rem; margin: .8rem 0 0; }
+
+  /* Le seul mouvement de la page : la réponse arrive */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reponse { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+    .js .reponse.visible { opacity: 1; transform: none; }
+    .js .sans-reponse { transition: opacity .3s ease; }
+    .js .sans-reponse.cache { opacity: 0; }
+  }
+  .sans-reponse.parti { display: none; }
+
+  /* Sections */
+  section { padding: 4.5rem 0; }
+  section + section { border-top: 1px solid var(--trait); }
+  .chapeau { font-size: 1.2rem; color: var(--gris); }
+
+  .colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2rem; }
+  .colonnes h3 { color: var(--plaque); }
+  .colonnes p { font-size: 1.05rem; }
+
+  /* Déroulé : c'est une vraie séquence, d'où les numéros */
+  .etapes { list-style: none; counter-reset: e; padding: 0; margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .etapes li { counter-increment: e; padding-top: 1rem; border-top: 3px solid var(--plaque); }
+  .etapes li::before {
+    content: counter(e);
+    font: 700 2.2rem/1 "Barlow Condensed", sans-serif;
+    color: var(--plaque);
+    display: block; margin-bottom: .4rem;
+  }
+  .etapes strong { display: block; font-size: 1.15rem; }
+  .etapes span { color: var(--gris); font-size: 1rem; }
+
+  /* Tarifs */
+  .tarifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; align-items: stretch; }
+  .offre {
+    border: 1px solid var(--trait);
+    border-radius: 10px;
+    padding: 1.6rem;
+    background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .offre.phare { border: 2px solid var(--plaque); position: relative; }
+  .offre.phare .bandeau {
+    position: absolute; top: -.85rem; left: 1.4rem;
+    background: var(--plaque); color: #fff;
+    font-size: .85rem; font-weight: 600;
+    padding: .15rem .6rem; border-radius: 4px;
+  }
+  .prix { font: 700 3rem/1 "Barlow Condensed", sans-serif; margin: .2rem 0 .1rem; }
+  .prix small { font: 500 1.05rem "Barlow", sans-serif; color: var(--gris); }
+  .offre .pour { color: var(--gris); font-size: 1rem; margin-bottom: 1rem; }
+  .offre ul { padding-left: 1.1rem; margin: 0 0 1.2rem; font-size: 1.02rem; }
+  .offre li { margin-bottom: .35rem; }
+  .offre .btn { margin-top: auto; text-align: center; }
+  .mention { color: var(--gris); font-size: .95rem; margin-top: 1.2rem; }
+
+  .sites { background: #fff; }
+
+  /* Pour qui */
+  .metiers { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; margin: 1.4rem 0 0; }
+  .metiers li { border: 1px solid var(--trait); border-radius: 999px; padding: .35rem .9rem; background: #fff; }
+
+  /* Questions */
+  details { border-bottom: 1px solid var(--trait); padding: 1rem 0; max-width: 760px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; }
+  details p { margin: .6rem 0 0; color: var(--gris); }
+
+  /* Contact */
+  .contact { background: var(--plaque); color: #fff; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #dfe5f5; }
+  .contact .btn-plein { background: #fff; color: var(--plaque); border-color: #fff; }
+  .contact .btn-vide { color: #fff; border-color: #fff; }
+  .contact .btn-vide:hover { background: var(--plaque-fonce); }
+  .contact a:focus-visible { outline-color: #fff; }
+
+  footer { padding: 2.5rem 0 3rem; font-size: .95rem; color: var(--gris); }
+  footer h3 { font-size: 1.2rem; color: var(--encre); }
+  footer p { max-width: none; margin-bottom: .3rem; }
+
+  /* ===== Style D : BD pop (couleurs franches, contours épais) ===== */
+  [data-style="pop"] {
+    --plaque: #4560c9; --plaque-fonce: #3650b3; --etoile: #f0b429;
+    --papier: #fdf8f1; --encre: #23232b; --trait: #23232b; --rayon: 14px;
+  }
+  [data-style="pop"] body { font-family: "Archivo", system-ui, sans-serif; }
+  [data-style="pop"] h1, [data-style="pop"] h2, [data-style="pop"] h3, [data-style="pop"] .prix, [data-style="pop"] .etapes li::before {
+    font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -.02em;
+  }
+  [data-style="pop"] h1 { font-size: clamp(2.6rem, 6.2vw, 4.8rem); }
+  [data-style="pop"] .plaque { background: var(--a2); color: #23232b; border: 2px solid #23232b; border-radius: 14px; box-shadow: 3px 3px 0 #23232b; padding: 0; }
+  [data-style="pop"] .plaque span { border: 0; font-family: "Archivo", sans-serif; font-weight: 800; }
+  [data-style="pop"] .btn { border: 2px solid #23232b; border-radius: 999px; box-shadow: 3px 3px 0 #23232b; }
+  [data-style="pop"] .btn-plein { background: var(--a1); color: #fff; }
+  [data-style="pop"] .btn-vide { background: #fff; color: #23232b; }
+  [data-style="pop"] .fiche, [data-style="pop"] .offre { border: 2px solid #23232b; border-radius: 18px; box-shadow: 4px 4px 0 #23232b; }
+  [data-style="pop"] .offre.phare { background: var(--a1-clair); }
+  [data-style="pop"] .offre.phare .bandeau { background: var(--a2); color: #23232b; border: 2px solid #23232b; border-radius: 999px; }
+  [data-style="pop"] .reponse { background: #fff5dc; border: 2px solid #23232b; border-radius: 12px; }
+  [data-style="pop"] .reponse b, [data-style="pop"] .colonnes h3 { color: var(--a1); }
+  [data-style="pop"] section + section { border-top: 2px solid #23232b; }
+  [data-style="pop"] .metiers li { border: 2px solid #23232b; }
+  [data-style="pop"] .contact { background: var(--a2); color: #23232b; }
+  [data-style="pop"] .contact h2, [data-style="pop"] .contact p { color: #23232b; }
+  [data-style="pop"] .contact .btn-plein { background: #23232b; color: #fff; }
+  [data-style="pop"] .contact .btn-vide { color: #23232b; background: #fff; }
+
+  /* Couleur unique : bleu nuit */
+  [data-style="pop"] { --a1: #2f7a5b; --a2: #cfe6da; --a1-clair: #eaf4ef; --plaque: var(--a1); }
+  [data-style="pop"] { --a1: #2d3a6b; --a2: #d3d8ee; --a1-clair: #eef0f8; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .hero { padding-top: 2.5rem; }
+    .hero-grille, .colonnes, .etapes, .tarifs { grid-template-columns: 1fr; }
+    .hero-grille { gap: 2.5rem; }
+    .reponse, .sans-reponse { margin-left: 0; }
+    .tarifs { gap: 1.8rem; }
+  }
+</style>
+<style>
+  .legal { padding: 3rem 0 4rem; }
+  .legal h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+  .legal h2 { font-size: 1.7rem; margin-top: 2.2rem; }
+  .legal h3 { font-size: 1.3rem; margin-top: 1.4rem; }
+  .legal p, .legal li { max-width: 72ch; }
+  .tableau { overflow-x: auto; margin: 1rem 0 1.4rem; }
+  .legal table { border-collapse: collapse; min-width: 560px; font-size: 1rem; background: #fff; }
+  .legal th, .legal td { border: 2px solid #23232b; padding: .55rem .8rem; text-align: left; vertical-align: top; }
+  .legal th { background: #d3d8ee; }
+</style>
+</head>
+<body>
+<header>
+  <div class="conteneur barre">
+    <a class="plaque" href="/" aria-label="Web de Quartier, retour en haut"><span>Web de Quartier</span></a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/#avis">Avis Google</a></li>
+        <li><a href="/#tarifs-avis">Tarifs</a></li>
+        <li><a href="/#sites">Sites web</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="tel" href="tel:+33769456101">07 69 45 61 01</a>
+  </div>
+</header>
+
+<main id="haut" class="legal"><div class="conteneur">
+<h1>Politique de confidentialité</h1>
+<p>Version du 8 décembre 2026</p>
+<h2>Qui est responsable</h2>
+<p>Maxime Theroude, entrepreneur individuel, sous le nom commercial Web de Quartier, 11 rue du Général Fauconnet, 21000 Dijon. Contact : <a href="mailto:contact@webdequartier.fr">contact@webdequartier.fr</a>.</p>
+<h2>Ce site</h2>
+<p>Ce site ne dépose aucun cookie et n'utilise aucun outil de mesure d'audience ni de publicité. Il n'a pas de formulaire : vous nous contactez par email ou par téléphone, si vous le décidez.</p>
+<p>L'hébergeur du site (GitHub Pages) et le service de polices de caractères (Google Fonts) reçoivent, comme tout serveur web, l'adresse IP de votre appareil pour afficher la page. Nous n'avons pas accès à ces données.</p>
+<h2>Quand vous nous écrivez ou nous appelez</h2>
+<p>Nous utilisons votre nom, le nom de votre entreprise, votre email et votre téléphone pour vous répondre, vous envoyer l'audit demandé et, si vous devenez client, gérer votre abonnement et vos factures. Nous ne vendons et ne prêtons jamais ces données.</p>
+<p>Durée de conservation : 3 ans après notre dernier échange pour un prospect ; pour un client, pendant le contrat puis 10 ans pour les factures (obligation comptable).</p>
+<h2>Quand nous vous contactons (prospection)</h2>
+<p>Nous pouvons contacter des professionnels à partir d'informations publiques (fiche Google, annuaire officiel des entreprises), uniquement pour des services liés à leur activité. Il suffit de répondre « non merci » ou de nous le dire au téléphone : nous ne vous recontacterons plus. Nous gardons seulement ce qu'il faut pour ne pas vous recontacter par erreur.</p>
+<h2>Les données de vos clients</h2>
+<p>Si vous êtes client et que nous gérons vos avis Google ou vos SMS de demande d'avis, nous traitons les données de vos clients uniquement pour votre compte, selon vos instructions. Nous ne les réutilisons pas pour nous, et nous les supprimons à la fin de l'abonnement.</p>
+<h2>Vos droits</h2>
+<p>Vous pouvez demander à voir, corriger ou supprimer vos données, ou vous opposer à leur utilisation, en écrivant à <a href="mailto:contact@webdequartier.fr">contact@webdequartier.fr</a>. Réponse sous un mois. Si vous n'êtes pas satisfait de notre réponse, vous pouvez saisir la CNIL (cnil.fr).</p>
+</div></main>
+
+<footer>
+  <div class="conteneur">
+    <h3>Mentions légales</h3>
+    <p>Web de Quartier est le nom commercial de Maxime Theroude, entrepreneur individuel (micro-entreprise). SIRET en cours d'attribution. TVA non applicable, article 293 B du CGI.</p>
+    <p>Adresse : 11 rue du Général Fauconnet, 21000 Dijon. Contact : <a href="mailto:contact@webdequartier.fr">contact@webdequartier.fr</a>, <a href="tel:+33769456101">07 69 45 61 01</a>. Directeur de la publication : Maxime Theroude.</p>
+    <p>Hébergement : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
+    <p>Ce site n'utilise ni cookie ni outil de mesure d'audience.</p>
+  </div>
+</footer>
+</body>
+</html>

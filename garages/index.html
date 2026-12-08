@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="fr" data-style="pop">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avis Google et site web pour garages et carrosseries · Web de Quartier</title>
+<link rel="canonical" href="https://webdequartier.fr/garages/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Web de Quartier">
+<meta property="og:url" content="https://webdequartier.fr/garages/">
+<meta property="og:title" content="Avis Google et site web pour garages et carrosseries · Web de Quartier">
+<meta property="og:description" content="Avis Google et site web pour garages et carrosseries. Réponses aux avis, fiche Google à jour et site vitrine. Depuis Dijon, partout en France. Essai à 49 € sans engagement.">
+<meta property="og:image" content="https://webdequartier.fr/apercu.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#2d3a6b">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "ProfessionalService",
+ "name": "Web de Quartier",
+ "url": "https://webdequartier.fr/",
+ "image": "https://webdequartier.fr/apercu.png",
+ "description": "Gestion des avis Google, de la fiche d'établissement et création de sites web pour les commerces de quartier : garages, artisans, coiffeurs, restaurants.",
+ "telephone": "+33769456101",
+ "email": "contact@webdequartier.fr",
+ "address": {
+  "@type": "PostalAddress",
+  "streetAddress": "11 rue du Général Fauconnet",
+  "postalCode": "21000",
+  "addressLocality": "Dijon",
+  "addressCountry": "FR"
+ },
+ "areaServed": "FR",
+ "priceRange": "49 € - 249 €",
+ "founder": {
+  "@type": "Person",
+  "name": "Maxime Theroude"
+ },
+ "hasOfferCatalog": {
+  "@type": "OfferCatalog",
+  "name": "Offres",
+  "itemListElement": [
+   {
+    "@type": "Offer",
+    "name": "Gestion des avis Google, essai 1er mois",
+    "price": "49",
+    "priceCurrency": "EUR"
+   },
+   {
+    "@type": "Offer",
+    "name": "Gestion avis et fiche Google, Essentiel",
+    "price": "79",
+    "priceCurrency": "EUR",
+    "description": "par mois"
+   },
+   {
+    "@type": "Offer",
+    "name": "Gestion avis et fiche Google, Complet",
+    "price": "129",
+    "priceCurrency": "EUR",
+    "description": "par mois"
+   },
+   {
+    "@type": "Offer",
+    "name": "Site web Essentiel (1 page)",
+    "price": "99",
+    "priceCurrency": "EUR"
+   },
+   {
+    "@type": "Offer",
+    "name": "Site web Pro (3 à 5 pages)",
+    "price": "249",
+    "priceCurrency": "EUR"
+   }
+  ]
+ }
+}
+</script>
+<meta name="description" content="Avis Google et site web pour garages et carrosseries. Réponses aux avis, fiche Google à jour et site vitrine. Depuis Dijon, partout en France. Essai à 49 € sans engagement.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plaque: #22408c;      /* bleu émaillé des plaques de rue */
+    --plaque-fonce: #182f69;
+    --email: #2e6b3f;       /* vert du cadre de plaque */
+    --encre: #1a1f2b;
+    --papier: #fafaf7;
+    --gris: #5b6170;
+    --trait: #d9dbe1;
+    --etoile: #f2b01e;
+    --rayon: 6px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: "Barlow", system-ui, sans-serif;
+    font-size: 1.125rem;
+    line-height: 1.55;
+    color: var(--encre);
+    background: var(--papier);
+  }
+  h1, h2, h3 {
+    font-family: "Barlow Condensed", "Barlow", sans-serif;
+    font-weight: 700;
+    line-height: 1.05;
+    margin: 0 0 .5em;
+  }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); letter-spacing: -.01em; }
+  h2 { font-size: clamp(2rem, 4vw, 2.9rem); }
+  h3 { font-size: 1.6rem; }
+  p { margin: 0 0 1em; max-width: 62ch; }
+  a { color: var(--plaque); }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--etoile); outline-offset: 3px; }
+  .conteneur { width: min(1120px, 100% - 2.5rem); margin-inline: auto; }
+
+  /* En-tête : le logo est une plaque de rue */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 250, 247, .94);
+    backdrop-filter: blur(6px);
+    border-bottom: 1px solid var(--trait);
+  }
+  .barre { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem 0; }
+  .plaque {
+    display: inline-block;
+    background: var(--plaque);
+    color: #fff;
+    border-radius: 8px;
+    padding: 4px;
+    text-decoration: none;
+    box-shadow: 0 1px 0 var(--plaque-fonce);
+  }
+  .plaque span {
+    display: block;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    padding: .15rem .75rem .2rem;
+    font-family: "Barlow Condensed", sans-serif;
+    font-weight: 700;
+    font-size: 1.35rem;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  nav ul { display: flex; gap: 1.4rem; list-style: none; margin: 0; padding: 0; }
+  nav a { color: var(--encre); text-decoration: none; font-weight: 500; }
+  nav a:hover { color: var(--plaque); }
+  .tel {
+    font-weight: 600; text-decoration: none; color: var(--plaque);
+    white-space: nowrap;
+  }
+
+  /* Boutons */
+  .btn {
+    display: inline-block;
+    font: 600 1.05rem "Barlow", sans-serif;
+    padding: .8rem 1.3rem;
+    border-radius: var(--rayon);
+    text-decoration: none;
+    border: 2px solid var(--plaque);
+  }
+  .btn-plein { background: var(--plaque); color: #fff; }
+  .btn-plein:hover { background: var(--plaque-fonce); border-color: var(--plaque-fonce); }
+  .btn-vide { color: var(--plaque); background: transparent; }
+  .btn-vide:hover { background: #fff; }
+
+  /* Hero */
+  .hero { padding: 4.5rem 0 4rem; }
+  .hero-grille { display: grid; grid-template-columns: 1.05fr .95fr; gap: 3.5rem; align-items: center; }
+  .hero p.intro { font-size: 1.3rem; color: var(--gris); }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.6rem; }
+
+  /* La fiche d'avis, objet central de la page */
+  .fiche {
+    background: #fff;
+    border: 1px solid var(--trait);
+    border-radius: 12px;
+    padding: 1.4rem 1.5rem 1.5rem;
+    box-shadow: 0 18px 40px -24px rgba(26, 31, 43, .45);
+    font-size: 1rem;
+  }
+  .fiche-tete { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 1rem; }
+  .fiche-tete strong { font-size: 1.15rem; }
+  .fiche-tete small { color: var(--gris); }
+  .avis { display: grid; grid-template-columns: 2.4rem 1fr; gap: .8rem; }
+  .pastille {
+    width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    background: #e7e9ef; color: var(--gris);
+    display: grid; place-items: center; font-weight: 600;
+  }
+  .etoiles { color: var(--etoile); letter-spacing: .1em; font-size: 1.05rem; }
+  .etoiles .vide { color: #d0d3da; }
+  .avis-meta { color: var(--gris); font-size: .9rem; }
+  .avis p { margin: .35rem 0 0; }
+  .reponse {
+    margin: 1.1rem 0 0 3.2rem;
+    padding: .9rem 1rem;
+    background: #eef2fb;
+    border-radius: 0 var(--rayon) var(--rayon) 0;
+  }
+  .reponse b { display: block; font-size: .9rem; color: var(--plaque); margin-bottom: .2rem; }
+  .reponse p { margin: 0; }
+  .sans-reponse {
+    margin: 1.1rem 0 0 3.2rem;
+    color: #a2362b; font-weight: 600; font-size: .95rem;
+  }
+  .note-exemple { color: var(--gris); font-size: .85rem; margin: .8rem 0 0; }
+
+  /* Le seul mouvement de la page : la réponse arrive */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .reponse { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+    .js .reponse.visible { opacity: 1; transform: none; }
+    .js .sans-reponse { transition: opacity .3s ease; }
+    .js .sans-reponse.cache { opacity: 0; }
+  }
+  .sans-reponse.parti { display: none; }
+
+  /* Sections */
+  section { padding: 4.5rem 0; }
+  section + section { border-top: 1px solid var(--trait); }
+  .chapeau { font-size: 1.2rem; color: var(--gris); }
+
+  .colonnes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; margin-top: 2rem; }
+  .colonnes h3 { color: var(--plaque); }
+  .colonnes p { font-size: 1.05rem; }
+
+  /* Déroulé : c'est une vraie séquence, d'où les numéros */
+  .etapes { list-style: none; counter-reset: e; padding: 0; margin: 2.2rem 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .etapes li { counter-increment: e; padding-top: 1rem; border-top: 3px solid var(--plaque); }
+  .etapes li::before {
+    content: counter(e);
+    font: 700 2.2rem/1 "Barlow Condensed", sans-serif;
+    color: var(--plaque);
+    display: block; margin-bottom: .4rem;
+  }
+  .etapes strong { display: block; font-size: 1.15rem; }
+  .etapes span { color: var(--gris); font-size: 1rem; }
+
+  /* Tarifs */
+  .tarifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; margin-top: 2rem; align-items: stretch; }
+  .offre {
+    border: 1px solid var(--trait);
+    border-radius: 10px;
+    padding: 1.6rem;
+    background: #fff;
+    display: flex; flex-direction: column;
+  }
+  .offre.phare { border: 2px solid var(--plaque); position: relative; }
+  .offre.phare .bandeau {
+    position: absolute; top: -.85rem; left: 1.4rem;
+    background: var(--plaque); color: #fff;
+    font-size: .85rem; font-weight: 600;
+    padding: .15rem .6rem; border-radius: 4px;
+  }
+  .prix { font: 700 3rem/1 "Barlow Condensed", sans-serif; margin: .2rem 0 .1rem; }
+  .prix small { font: 500 1.05rem "Barlow", sans-serif; color: var(--gris); }
+  .offre .pour { color: var(--gris); font-size: 1rem; margin-bottom: 1rem; }
+  .offre ul { padding-left: 1.1rem; margin: 0 0 1.2rem; font-size: 1.02rem; }
+  .offre li { margin-bottom: .35rem; }
+  .offre .btn { margin-top: auto; text-align: center; }
+  .mention { color: var(--gris); font-size: .95rem; margin-top: 1.2rem; }
+
+  .sites { background: #fff; }
+
+  /* Pour qui */
+  .metiers { display: flex; flex-wrap: wrap; gap: .6rem; padding: 0; list-style: none; margin: 1.4rem 0 0; }
+  .metiers li { border: 1px solid var(--trait); border-radius: 999px; padding: .35rem .9rem; background: #fff; }
+
+  /* Questions */
+  details { border-bottom: 1px solid var(--trait); padding: 1rem 0; max-width: 760px; }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.15rem; }
+  details p { margin: .6rem 0 0; color: var(--gris); }
+
+  /* Contact */
+  .contact { background: var(--plaque); color: #fff; }
+  .contact h2 { color: #fff; }
+  .contact p { color: #dfe5f5; }
+  .contact .btn-plein { background: #fff; color: var(--plaque); border-color: #fff; }
+  .contact .btn-vide { color: #fff; border-color: #fff; }
+  .contact .btn-vide:hover { background: var(--plaque-fonce); }
+  .contact a:focus-visible { outline-color: #fff; }
+
+  footer { padding: 2.5rem 0 3rem; font-size: .95rem; color: var(--gris); }
+  footer h3 { font-size: 1.2rem; color: var(--encre); }
+  footer p { max-width: none; margin-bottom: .3rem; }
+
+  /* ===== Style D : BD pop (couleurs franches, contours épais) ===== */
+  [data-style="pop"] {
+    --plaque: #4560c9; --plaque-fonce: #3650b3; --etoile: #f0b429;
+    --papier: #fdf8f1; --encre: #23232b; --trait: #23232b; --rayon: 14px;
+  }
+  [data-style="pop"] body { font-family: "Archivo", system-ui, sans-serif; }
+  [data-style="pop"] h1, [data-style="pop"] h2, [data-style="pop"] h3, [data-style="pop"] .prix, [data-style="pop"] .etapes li::before {
+    font-family: "Archivo", sans-serif; font-weight: 800; letter-spacing: -.02em;
+  }
+  [data-style="pop"] h1 { font-size: clamp(2.6rem, 6.2vw, 4.8rem); }
+  [data-style="pop"] .plaque { background: var(--a2); color: #23232b; border: 2px solid #23232b; border-radius: 14px; box-shadow: 3px 3px 0 #23232b; padding: 0; }
+  [data-style="pop"] .plaque span { border: 0; font-family: "Archivo", sans-serif; font-weight: 800; }
+  [data-style="pop"] .btn { border: 2px solid #23232b; border-radius: 999px; box-shadow: 3px 3px 0 #23232b; }
+  [data-style="pop"] .btn-plein { background: var(--a1); color: #fff; }
+  [data-style="pop"] .btn-vide { background: #fff; color: #23232b; }
+  [data-style="pop"] .fiche, [data-style="pop"] .offre { border: 2px solid #23232b; border-radius: 18px; box-shadow: 4px 4px 0 #23232b; }
+  [data-style="pop"] .offre.phare { background: var(--a1-clair); }
+  [data-style="pop"] .offre.phare .bandeau { background: var(--a2); color: #23232b; border: 2px solid #23232b; border-radius: 999px; }
+  [data-style="pop"] .reponse { background: #fff5dc; border: 2px solid #23232b; border-radius: 12px; }
+  [data-style="pop"] .reponse b, [data-style="pop"] .colonnes h3 { color: var(--a1); }
+  [data-style="pop"] section + section { border-top: 2px solid #23232b; }
+  [data-style="pop"] .metiers li { border: 2px solid #23232b; }
+  [data-style="pop"] .contact { background: var(--a2); color: #23232b; }
+  [data-style="pop"] .contact h2, [data-style="pop"] .contact p { color: #23232b; }
+  [data-style="pop"] .contact .btn-plein { background: #23232b; color: #fff; }
+  [data-style="pop"] .contact .btn-vide { color: #23232b; background: #fff; }
+
+  /* Couleur unique : bleu nuit */
+  [data-style="pop"] { --a1: #2f7a5b; --a2: #cfe6da; --a1-clair: #eaf4ef; --plaque: var(--a1); }
+  [data-style="pop"] { --a1: #2d3a6b; --a2: #d3d8ee; --a1-clair: #eef0f8; }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+    .hero { padding-top: 2.5rem; }
+    .hero-grille, .colonnes, .etapes, .tarifs { grid-template-columns: 1fr; }
+    .hero-grille { gap: 2.5rem; }
+    .reponse, .sans-reponse { margin-left: 0; }
+    .tarifs { gap: 1.8rem; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "serviceType": "Avis Google et site web pour garages et carrosseries",
+  "url": "https://webdequartier.fr/garages/",
+  "provider": {
+    "@type": "ProfessionalService",
+    "name": "Web de Quartier",
+    "url": "https://webdequartier.fr/"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Dijon"
+    },
+    {
+      "@type": "Country",
+      "name": "France"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header>
+  <div class="conteneur barre">
+    <a class="plaque" href="#haut" aria-label="Web de Quartier, retour en haut"><span>Web de Quartier</span></a>
+    <nav aria-label="Navigation principale">
+      <ul>
+        <li><a href="/#avis">Avis Google</a></li>
+        <li><a href="/#tarifs-avis">Tarifs</a></li>
+        <li><a href="/#sites">Sites web</a></li>
+        <li><a href="/#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="tel" href="tel:+33769456101">07 69 45 61 01</a>
+  </div>
+</header>
+
+<main id="haut">
+  <div class="hero">
+    <div class="conteneur hero-grille">
+      <div>
+        <h1>Avis Google et site web pour garages et carrosseries</h1>
+        <p class="intro">Avant d'appeler, vos clients lisent les avis sur les réparations, les délais et les devis. Ils vérifient aussi les marques prises en charge, vos horaires et vos prestations de carrosserie.</p>
+        <p>Web de Quartier vous accompagne depuis Dijon, partout en France.</p>
+        <div class="actions">
+          <a class="btn btn-plein" href="#contact">Recevoir mon audit gratuit</a>
+          <a class="btn btn-vide" href="/#tarifs-avis">Voir les tarifs</a>
+        </div>
+      </div>
+      <div class="fiche" aria-label="Exemple inventé d'avis Google et de réponse">
+        <div class="fiche-tete"><strong>Garage des Tilleuls</strong><small>Exemple inventé</small></div>
+        <div class="avis">
+          <div class="pastille" aria-hidden="true">C</div>
+          <div><div class="avis-meta">Client fictif</div><p>La réparation de carrosserie est propre, mais je n'ai pas été prévenu du changement de délai.</p></div>
+        </div>
+        <div class="reponse"><b>Réponse du propriétaire</b><p>Bonjour, merci pour votre retour sur la réparation. Nous aurions dû vous prévenir du changement de délai. Contactez l'atelier pour que nous reprenions ensemble le suivi de votre véhicule.</p></div>
+        <p class="note-exemple">Exemple inventé. Chaque réponse est rédigée à partir des faits que vous nous confirmez.</p>
+      </div>
+    </div>
+  </div>
+  <section id="avis">
+    <div class="conteneur">
+      <h2>Ce qu'on fait pour vous</h2>
+      <div class="colonnes">
+        <div><h3>Réponses aux avis</h3><p>Nous répondons à vos clients avec des phrases courtes et adaptées à leur expérience. Vous validez les réponses aux avis délicats avant publication.</p></div>
+        <div><h3>Fiche Google à jour</h3><p>Nous indiquons les marques réparées, vos prestations de carrosserie et vos horaires. Pour le contrôle technique, nous précisons ce que vous proposez réellement : préparation, accompagnement ou autre service.</p></div>
+        <div><h3>Récolte d'avis</h3><p>Un QR code et un SMS après la prestation permettent à vos clients de laisser leur avis. Nous leur demandons un retour honnête. Jamais de faux avis.</p></div>
+      </div>
+    </div>
+  </section>
+  <section id="tarifs-avis">
+    <div class="conteneur">
+      <h2>Les prix pour vos avis et votre fiche Google</h2>
+      <p class="chapeau">Sans engagement.</p>
+      <div class="tarifs">
+        <article class="offre"><h3>Essai</h3><div class="prix">49 € <small>le 1er mois</small></div><p class="pour">L'offre Essentiel pendant un mois, sans engagement.</p></article>
+        <article class="offre phare"><h3>Essentiel</h3><div class="prix">79 € <small>/ mois</small></div><p class="pour">Réponses aux avis et fiche Google tenue à jour.</p></article>
+        <article class="offre"><h3>Complet</h3><div class="prix">129 € <small>/ mois</small></div><p class="pour">L'offre Essentiel avec le kit de récolte d'avis par QR code et SMS.</p></article>
+      </div>
+      <p class="mention"><a href="/#tarifs-avis">Voir le détail des offres avis et fiche Google</a>.</p>
+    </div>
+  </section>
+  <section id="sites" class="sites">
+    <div class="conteneur">
+      <h2>Un site pour présenter votre travail</h2>
+      <p class="chapeau">Présentez vos réparations, les marques prises en charge et les moyens de joindre l'atelier. Vos clients trouvent vos horaires et votre adresse avant de se déplacer.</p>
+      <div class="tarifs">
+        <article class="offre"><h3>Site Essentiel</h3><div class="prix">99 €</div><p class="pour">Une page avec vos prestations et vos coordonnées.</p></article>
+        <article class="offre phare"><h3>Site Pro</h3><div class="prix">249 €</div><p class="pour">3 à 5 pages pour présenter vos services.</p></article>
+        <article class="offre"><h3>Sur mesure</h3><div class="prix">Sur devis</div><p class="pour">Nous définissons ensemble ce dont vous avez besoin.</p></article>
+      </div>
+      <p class="mention">Hébergement et petites mises à jour : 9 € par mois, offerts si vous avez une offre avis.</p>
+      <p class="mention">TVA non applicable, article 293 B du CGI : le prix affiché est le prix payé.</p>
+    </div>
+  </section>
+  <section id="questions">
+    <div class="conteneur">
+      <h2>Vos questions</h2>
+      <details>
+        <summary>Comment répondez-vous à un avis qui conteste une réparation ?</summary>
+        <p>Nous vous demandons les faits avant de rédiger la réponse. Vous la validez avant publication. Les détails du véhicule et du dossier se règlent directement avec le client.</p>
+      </details>
+      <details>
+        <summary>Peut-on distinguer mécanique et carrosserie ?</summary>
+        <p>Oui. La fiche et le site présentent vos prestations séparément, avec vos photos et les marques que vous prenez en charge.</p>
+      </details>
+      <details>
+        <summary>Quand demander un avis à un client du garage ?</summary>
+        <p>Après la restitution du véhicule, un QR code à l'accueil ou un SMS permet au client de raconter son expérience. Nous sollicitons un avis honnête, sans imposer de note.</p>
+      </details>
+    </div>
+  </section>
+  <section id="contact" class="contact">
+    <div class="conteneur">
+      <h2>Recevez votre audit gratuit</h2>
+      <p>Envoyez-nous le nom de votre commerce et votre ville. Sous 48 h, vous recevez une page sur votre fiche Google, avec deux réponses prêtes pour vos vrais avis.</p>
+      <div class="actions">
+        <a class="btn btn-plein" href="mailto:contact@webdequartier.fr?subject=Audit%20gratuit&body=Nom%20du%20commerce%20%3A%0AVille%20%3A%0AT%C3%A9l%C3%A9phone%20%3A">Écrire à contact@webdequartier.fr</a>
+        <a class="btn btn-vide" href="tel:+33769456101">Appeler le 07 69 45 61 01</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <h3>Mentions légales</h3>
+    <p>Web de Quartier est le nom commercial de Maxime Theroude, entrepreneur individuel (micro-entreprise). SIRET en cours d'attribution. TVA non applicable, article 293 B du CGI.</p>
+    <p>Adresse : 11 rue du Général Fauconnet, 21000 Dijon. Contact : <a href="mailto:contact@webdequartier.fr">contact@webdequartier.fr</a>, <a href="tel:+33769456101">07 69 45 61 01</a>. Directeur de la publication : Maxime Theroude.</p>
+    <p>Hébergement : OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
+    <p>Ce site n'utilise ni cookie ni outil de mesure d'audience.</p>
+    <p><a href="/cgv/">Conditions générales de vente</a> · <a href="/confidentialite/">Politique de confidentialité</a></p>
+  </div>
+</footer>
+</body>
+</html>
