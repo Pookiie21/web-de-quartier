@@ -40,6 +40,21 @@ h2.cat{font-size:22px;margin:4px 0 10px}
 .plats button[aria-current=true]{background:var(--band);padding-inline:12px}
 .sans3d{opacity:.75;cursor:default}
 footer{font-size:13px;color:var(--soft);text-align:center;padding:24px 20px 40px;border-top:1px solid var(--line)}
+.formules{max-width:1100px;margin:0 auto;padding:8px 20px 56px}
+.formules>h2{font-size:clamp(28px,4vw,38px)}
+.formules>p{color:var(--soft);margin-top:6px}
+.formule{background:#fff;border:1px solid var(--line);border-radius:4px;margin-top:24px;overflow:hidden}
+.formule header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:18px 22px;border-bottom:1px solid var(--line);max-width:none;margin:0}
+.formule h3{font-family:Prata,Georgia,serif;font-weight:400;font-size:24px;margin:0}
+.formule .px{color:var(--gold);font-weight:700;font-size:20px}
+.formule .jours{width:100%;color:var(--soft);font-size:15px;margin:0}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line)}
+.trio figure{margin:0;background:var(--bg);display:flex;flex-direction:column}
+.trio model-viewer{width:100%;height:260px;background:radial-gradient(circle at 50% 60%,#fff 0,var(--band) 75%)}
+.trio figcaption{flex:1;padding:12px 14px 16px;background:#fff}
+.trio figcaption span{display:block;font-size:13px;color:var(--soft);text-transform:uppercase;letter-spacing:.06em}
+.trio figcaption b{font-weight:700}
+@media(max-width:760px){.trio model-viewer{height:150px}.trio figcaption{padding:8px 8px 12px;font-size:14px}.trio figcaption span{font-size:11px}}
 @media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}.scene{position:static}model-viewer{height:52vh}}
 </style>
 </head>
@@ -49,6 +64,13 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:24px 20px 40px
 <h1>Le Comptoir</h1>
 <p>Touchez un plat pour le voir en 3D, sous tous les angles.</p>
 </header>
+<section class="formules" aria-label="Menus du jour">
+<h2>Menus du jour</h2>
+<p>La formule complète, les trois plats côte à côte. Touchez un plat pour le faire tourner.</p>
+<article class="formule"><header><h3>Menu du midi</h3><span class="px">19,50 €</span><p class="jours">Du lundi au vendredi, entrée + plat + dessert</p></header><div class="trio"><figure><model-viewer src="plats/falafels.glb" poster="images/falafels.jpg" loading="lazy" alt="Falafels maison en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="14deg" shadow-intensity="1" interaction-prompt="none" camera-orbit="25deg 62deg auto"></model-viewer><figcaption><span>Entrée</span><b>Falafels maison</b></figcaption></figure><figure><model-viewer src="plats/pizza.glb" poster="images/pizza.jpg" loading="lazy" alt="Pizza jambon cru et roquette en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="14deg" shadow-intensity="1" interaction-prompt="none" camera-orbit="25deg 62deg auto"></model-viewer><figcaption><span>Plat</span><b>Pizza jambon cru et roquette</b></figcaption></figure><figure><model-viewer src="plats/tarte-citron.glb" poster="images/tarte-citron.jpg" loading="lazy" alt="Tarte au citron meringuée en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="14deg" shadow-intensity="1" interaction-prompt="none" camera-orbit="25deg 62deg auto"></model-viewer><figcaption><span>Dessert</span><b>Tarte au citron meringuée</b></figcaption></figure></div></article>
+<article class="formule"><header><h3>Menu express</h3><span class="px">13,90 €</span><p class="jours">Tous les jours, à emporter ou sur place</p></header><div class="trio"><figure><model-viewer src="plats/chausson.glb" poster="images/chausson.jpg" loading="lazy" alt="Chausson fromage et sésame en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="14deg" shadow-intensity="1" interaction-prompt="none" camera-orbit="25deg 62deg auto"></model-viewer><figcaption><span>Entrée</span><b>Chausson fromage et sésame</b></figcaption></figure><figure><model-viewer src="plats/jambon-beurre.glb" poster="images/jambon-beurre.jpg" loading="lazy" alt="Jambon-beurre à l'ancienne en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="14deg" shadow-intensity="1" interaction-prompt="none" camera-orbit="25deg 62deg auto"></model-viewer><figcaption><span>Plat</span><b>Jambon-beurre à l'ancienne</b></figcaption></figure><figure><model-viewer src="plats/cheesecake.glb" poster="images/cheesecake.jpg" loading="lazy" alt="Cheesecake au chocolat en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="14deg" shadow-intensity="1" interaction-prompt="none" camera-orbit="25deg 62deg auto"></model-viewer><figcaption><span>Dessert</span><b>Cheesecake au chocolat</b></figcaption></figure></div></article>
+</section>
+<h2 class="cat" style="max-width:1100px;margin:8px auto 0;padding:0 20px;font-size:clamp(28px,4vw,38px)">À la carte</h2>
 <main>
 <section class="scene" aria-label="Plat en 3D">
 <model-viewer id="mv" src="plats/pizza.glb" alt="Pizza en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="30deg 60deg auto">
