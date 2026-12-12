@@ -31,11 +31,13 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent;backgr
 .aide{position:absolute;top:12px;left:12px;font-size:13px;color:var(--soft);background:#fffc;padding:4px 10px;border-radius:3px}
 h2.cat{font-size:22px;margin:4px 0 10px}
 .plats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.plats button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:1fr auto;gap:2px 16px;width:100%;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.plats button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:84px 1fr auto;grid-template-areas:'img nom prix' 'img desc desc';align-items:center;gap:2px 16px;width:100%;padding:16px 4px;border-bottom:1px solid var(--line);cursor:pointer}
 .plats button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.plats b{font-weight:700}
+.plats b{font-weight:700;grid-area:nom}
+.plats .p{grid-area:prix}
+.plats img,.plats .vide{grid-area:img;width:84px;height:59px;object-fit:cover;border-radius:3px;background:var(--band)}
 .plats .p{color:var(--gold);font-weight:700}
-.plats small{grid-column:1/-1;color:var(--soft);font-size:15px}
+.plats small{grid-area:desc;color:var(--soft);font-size:15px}
 .plats .t3d{font-size:13px;color:var(--acc);font-weight:600}
 .plats button[aria-current=true]{background:var(--band);padding-inline:12px}
 .sans3d{opacity:.75;cursor:default}
@@ -63,15 +65,15 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:24px 20px 40px
 <script>
 // [catégorie, plat, prix, description, fichier 3D ou null, auteur du scan]
 const P=[
- ['Entrées','Salade du marché','8,50 €','Salade, œuf, vinaigrette maison.','salade','alban'],
- ['Entrées','Salade de poulpe grillé','12,00 €','Poulpe, pommes de terre, oignons, persil.','salade-poulpe','Marcin.Adamski1'],
+ ['Entrées','Raviolis vapeur maison','9,00 €','Farce au bœuf épicé, chou croquant, sauce tomate pimentée.','raviolis','seirogan'],
+ ['Entrées','Pain au levain du jour','4,00 €','Cuit sur place, servi tiède avec beurre demi-sel.','pain','spogna'],
  ['Entrées','Soupe du jour','7,00 €','Selon le marché.',null],
  ['Plats','Côte de bœuf à la florentine','29,00 €','Grillée au feu de bois, tranchée, pour deux.','cote-boeuf','shahriyarshahrabi'],
- ['Plats','Brochette suspendue lotte et gambas','24,00 €','Servie sur sa potence, riz safrané.','brochette','alban'],
- ['Plats','Pizza du chef','14,00 €','Jambon, poulet, maïs, mozzarella.','pizza','alexpremiumgame'],
- ['Plats','Burger poulet croustillant','16,00 €','Poulet pané, tomate, concombre, frites maison.','burger','ARtemis3D'],
- ['Desserts','Fondant au chocolat','8,00 €','Cœur coulant, servi tiède.','fondant','alban'],
+ ['Plats','Pizza jambon cru et roquette','15,00 €','Pâte maturée 48 h, tomate, jambon cru, roquette fraîche.','pizza','rigsters'],
+ ['Plats','Burger de poulet frit','17,00 €','Poulet mariné et frit, tomate, cornichons, potatoes maison.','burger-potatoes','sdimaging'],
  ['Desserts','Tarte aux framboises','8,50 €','Pâte sablée, framboises fraîches.','tarte-framboises','edemaistre'],
+ ['Desserts','Fondant au chocolat','8,00 €','Cœur coulant, servi tiède.','fondant','alban'],
+ ['Desserts','Gâteau aux myrtilles','7,50 €','Moelleux aux fruits, à la part.','gateau-myrtilles','matousekfoto'],
 ];
 const mv=document.getElementById('mv'),n_=document.getElementById('n'),px_=document.getElementById('px'),ds=document.getElementById('ds'),carte=document.getElementById('carte');
 function voir(b,[,n,px,d,m]){mv.src=`plats/${m}.glb`;mv.alt=n+' en 3D';n_.textContent=n;px_.textContent=px;ds.textContent=d;
@@ -81,11 +83,16 @@ P.forEach((p,i)=>{const [c,n,px,d,m]=p;
  if(!ul||ul.dataset.c!==c){const h=document.createElement('h2');h.className='cat';h.textContent=c;if(ul)h.style.marginTop='28px';ul=document.createElement('ul');ul.className='plats';ul.dataset.c=c;carte.append(h,ul)}
  const li=document.createElement('li'),b=document.createElement('button');
  b.innerHTML='<b></b><span class="p"></span><small></small>';b.children[0].textContent=n;b.children[1].textContent=px;b.children[2].textContent=d;
- if(m){const t=document.createElement('span');t.className='t3d';t.textContent='Voir en 3D';b.children[2].append(' · ',t);
+ const im=document.createElement(m?'img':'span');if(m){im.src=`images/${m}.jpg`;im.alt='';im.loading='lazy'}else im.className='vide';b.prepend(im);
+ if(m){const t=document.createElement('span');t.className='t3d';t.textContent='Voir en 3D';b.querySelector('small').append(' · ',t);
   b.onclick=()=>{voir(b,p);if(matchMedia('(max-width:760px)').matches)mv.scrollIntoView({behavior:'smooth'})};
   if(m==='cote-boeuf')voir(b,p)}
  else{b.classList.add('sans3d');b.setAttribute('aria-disabled','true')}
  li.append(b);ul.append(li)});
+// les scans n'ont pas d'échelle réelle : on ramène chaque plat à sa vraie largeur (en mètres) pour « Voir sur ma table »
+const LARGEUR={'raviolis':.26,'pain':.20,'cote-boeuf':.40,'pizza':.32,'burger-potatoes':.28,'tarte-framboises':.10,'fondant':.25,'gateau-myrtilles':.12};
+mv.addEventListener('load',()=>{const m=mv.src.split('/').pop().replace('.glb','');mv.scale='1 1 1';
+ requestAnimationFrame(()=>{const d=mv.getDimensions(),k=LARGEUR[m]/Math.max(d.x,d.z);if(isFinite(k)){mv.scale=`${k} ${k} ${k}`;mv.updateFraming()}})});
 document.getElementById('credits').textContent=[...new Set(P.filter(p=>p[5]).map(p=>p[5]))].join(', ');
 </script>
 </body>
