@@ -36,7 +36,7 @@ h2.cat{font-size:22px;margin:4px 0 10px}
 .plats img,.plats .vide{grid-area:img;width:84px;height:59px;object-fit:cover;border-radius:3px;background:var(--band)}
 .plats .p{color:var(--gold);font-weight:700}
 .plats small{grid-area:desc;color:var(--soft);font-size:15px}
-.plats .t3d{font-size:13px;color:var(--acc);font-weight:600}
+.plats .t3d{white-space:nowrap;font-size:13px;color:var(--acc);font-weight:600}
 .plats button[aria-current=true]{background:var(--band);padding-inline:12px}
 .sans3d{opacity:.75;cursor:default}
 footer{font-size:13px;color:var(--soft);text-align:center;padding:24px 20px 40px;border-top:1px solid var(--line)}
@@ -63,14 +63,22 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:24px 20px 40px
 // [catégorie, plat, prix, description, fichier 3D ou null, auteur du scan]
 const P=[
  ['Entrées','Raviolis vapeur maison','9,00 €','Farce au bœuf épicé, chou croquant, sauce tomate pimentée.','raviolis','seirogan'],
- ['Entrées','Pain au levain du jour','4,00 €','Cuit sur place, servi tiède avec beurre demi-sel.','pain','spogna'],
+ ['Entrées','Gyozas grillés','8,50 €','Poulet et légumes, saisis à la poêle, sauce soja.','gyozas','edemaistre'],
  ['Entrées','Soupe du jour','7,00 €','Selon le marché.',null],
  ['Plats','Côte de bœuf à la florentine','29,00 €','Grillée au feu de bois, tranchée, pour deux.','cote-boeuf','shahriyarshahrabi'],
+ ['Plats','Pavé de saumon, sauce au whisky','22,00 €','Purée de patate douce, citron grillé.','saumon','edemaistre'],
+ ['Plats','Curry de poulet, riz jasmin','18,00 €','Lait de coco, piment frais, coriandre.','curry','alban'],
  ['Plats','Pizza jambon cru et roquette','15,00 €','Pâte maturée 48 h, tomate, jambon cru, roquette fraîche.','pizza','rigsters'],
  ['Plats','Burger de poulet frit','17,00 €','Poulet mariné et frit, tomate, cornichons, potatoes maison.','burger-potatoes','sdimaging'],
+ ['Desserts','Tarte au citron meringuée','7,50 €','Crème citron, meringue italienne flambée.','tarte-citron','mauricesvay'],
+ ['Desserts','Tarte aux fruits frais','8,00 €','Crème pâtissière, myrtilles, kiwi, fraises.','tarte-fruits','keithito'],
+ ['Desserts','Cheesecake au chocolat','8,00 €','Base biscuitée, chantilly maison.','cheesecake','sdimaging'],
  ['Desserts','Tarte aux framboises','8,50 €','Pâte sablée, framboises fraîches.','tarte-framboises','edemaistre'],
- ['Desserts','Fondant au chocolat','8,00 €','Cœur coulant, servi tiède.','fondant','alban'],
  ['Desserts','Gâteau aux myrtilles','7,50 €','Moelleux aux fruits, à la part.','gateau-myrtilles','matousekfoto'],
+ ['Le matin','Croissant pur beurre','1,60 €','Feuilletage maison, cuit chaque matin.','croissant','svnfbgr'],
+ ['Le matin','Muffin aux myrtilles','3,20 €','Myrtilles entières, cœur moelleux.','muffin','terrielsimmons'],
+ ['Le matin','Cupcake myrtille','3,80 €','Crème au beurre vanille.','cupcake','jtressle'],
+ ['Le matin','Pain de campagne','4,50 €','Levain naturel, croûte épaisse.','pain-campagne','alban'],
 ];
 const mv=document.getElementById('mv'),n_=document.getElementById('n'),px_=document.getElementById('px'),ds=document.getElementById('ds'),carte=document.getElementById('carte');
 function voir(b,[,n,px,d,m]){mv.src=`plats/${m}.glb`;mv.alt=n+' en 3D';n_.textContent=n;px_.textContent=px;ds.textContent=d;
