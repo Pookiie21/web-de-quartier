@@ -89,10 +89,6 @@ P.forEach((p,i)=>{const [c,n,px,d,m]=p;
   if(m==='cote-boeuf')voir(b,p)}
  else{b.classList.add('sans3d');b.setAttribute('aria-disabled','true')}
  li.append(b);ul.append(li)});
-// les scans n'ont pas d'échelle réelle : on ramène chaque plat à sa vraie largeur (en mètres) pour « Voir sur ma table »
-const LARGEUR={'raviolis':.26,'pain':.20,'cote-boeuf':.40,'pizza':.32,'burger-potatoes':.28,'tarte-framboises':.10,'fondant':.25,'gateau-myrtilles':.12};
-mv.addEventListener('load',()=>{const m=mv.src.split('/').pop().replace('.glb','');mv.scale='1 1 1';
- requestAnimationFrame(()=>{const d=mv.getDimensions(),k=LARGEUR[m]/Math.max(d.x,d.z);if(isFinite(k)){mv.scale=`${k} ${k} ${k}`;mv.updateFraming()}})});
 document.getElementById('credits').textContent=[...new Set(P.filter(p=>p[5]).map(p=>p[5]))].join(', ');
 </script>
 </body>
