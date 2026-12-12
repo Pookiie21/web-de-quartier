@@ -51,7 +51,7 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:24px 20px 40px
 </header>
 <main>
 <section class="scene" aria-label="Plat en 3D">
-<model-viewer id="mv" src="plats/cote-boeuf.glb" alt="Côte de bœuf en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="30deg 60deg auto">
+<model-viewer id="mv" src="plats/pizza.glb" alt="Pizza en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="30deg 60deg auto">
 <span class="aide">Glissez pour tourner, pincez pour zoomer</span>
 </model-viewer>
 <div class="info"><h2 id="n"></h2><p class="prix" id="px"></p><p class="d" id="ds"></p></div>
@@ -62,20 +62,18 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:24px 20px 40px
 <script>
 // [catégorie, plat, prix, description, fichier 3D ou null, auteur du scan]
 const P=[
- ['Entrées','Raviolis vapeur maison','9,00 €','Farce au bœuf épicé, chou croquant, sauce tomate pimentée.','raviolis','seirogan'],
- ['Entrées','Gyozas grillés','8,50 €','Poulet et légumes, saisis à la poêle, sauce soja.','gyozas','edemaistre'],
- ['Entrées','Soupe du jour','7,00 €','Selon le marché.',null],
- ['Plats','Côte de bœuf à la florentine','29,00 €','Grillée au feu de bois, tranchée, pour deux.','cote-boeuf','shahriyarshahrabi'],
- ['Plats','Pavé de saumon, sauce au whisky','22,00 €','Purée de patate douce, citron grillé.','saumon','edemaistre'],
- ['Plats','Curry de poulet, riz jasmin','18,00 €','Lait de coco, piment frais, coriandre.','curry','alban'],
+ ['Entrées','Falafels maison','7,50 €','Pois chiches, herbes fraîches, sauce tahini.','falafels','Yitzy'],
+ ['Entrées','Chausson fromage et sésame','6,50 €','Pâte feuilletée, fromage fondant, graines de sésame.','chausson','avramidis3d'],
  ['Plats','Pizza jambon cru et roquette','15,00 €','Pâte maturée 48 h, tomate, jambon cru, roquette fraîche.','pizza','rigsters'],
- ['Plats','Burger de poulet frit','17,00 €','Poulet mariné et frit, tomate, cornichons, potatoes maison.','burger-potatoes','sdimaging'],
+ ['Plats','Sandwich italien','11,00 €','Pain moelleux, mortadelle, salami, provolone.','sandwich-italien','sdimaging'],
+ ['Plats','Jambon-beurre à l\'ancienne','6,50 €','Baguette tradition, jambon blanc, beurre demi-sel.','jambon-beurre','alban'],
  ['Desserts','Tarte au citron meringuée','7,50 €','Crème citron, meringue italienne flambée.','tarte-citron','mauricesvay'],
  ['Desserts','Tarte aux fruits frais','8,00 €','Crème pâtissière, myrtilles, kiwi, fraises.','tarte-fruits','keithito'],
  ['Desserts','Cheesecake au chocolat','8,00 €','Base biscuitée, chantilly maison.','cheesecake','sdimaging'],
  ['Desserts','Tarte aux framboises','8,50 €','Pâte sablée, framboises fraîches.','tarte-framboises','edemaistre'],
  ['Desserts','Gâteau aux myrtilles','7,50 €','Moelleux aux fruits, à la part.','gateau-myrtilles','matousekfoto'],
  ['Le matin','Croissant pur beurre','1,60 €','Feuilletage maison, cuit chaque matin.','croissant','svnfbgr'],
+ ['Le matin','Bretzel','2,50 €','Croûte brillante, gros sel.','bretzel','svnfbgr'],
  ['Le matin','Muffin aux myrtilles','3,20 €','Myrtilles entières, cœur moelleux.','muffin','terrielsimmons'],
  ['Le matin','Cupcake myrtille','3,80 €','Crème au beurre vanille.','cupcake','jtressle'],
  ['Le matin','Pain de campagne','4,50 €','Levain naturel, croûte épaisse.','pain-campagne','alban'],
@@ -91,7 +89,7 @@ P.forEach((p,i)=>{const [c,n,px,d,m]=p;
  const im=document.createElement(m?'img':'span');if(m){im.src=`images/${m}.jpg`;im.alt='';im.loading='lazy'}else im.className='vide';b.prepend(im);
  if(m){const t=document.createElement('span');t.className='t3d';t.textContent='Voir en 3D';b.querySelector('small').append(' · ',t);
   b.onclick=()=>{voir(b,p);if(matchMedia('(max-width:760px)').matches)mv.scrollIntoView({behavior:'smooth'})};
-  if(m==='cote-boeuf')voir(b,p)}
+  if(m==='pizza')voir(b,p)}
  else{b.classList.add('sans3d');b.setAttribute('aria-disabled','true')}
  li.append(b);ul.append(li)});
 document.getElementById('credits').textContent=[...new Set(P.filter(p=>p[5]).map(p=>p[5]))].join(', ');
