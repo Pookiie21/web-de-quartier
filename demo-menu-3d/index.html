@@ -26,8 +26,6 @@ model-viewer{width:100%;height:min(62vh,560px);--poster-color:transparent;backgr
 .info h2{font-size:26px}
 .info .prix{color:var(--gold);font-weight:700;margin-top:2px}
 .info p.d{color:var(--soft);margin-top:6px;font-size:16px}
-.ar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);min-height:50px;padding:0 24px;border:0;border-radius:3px;background:var(--acc);color:#fff;font:600 16px "Nunito Sans",sans-serif;cursor:pointer;white-space:nowrap}
-.ar:hover{background:var(--acc2)}
 .aide{position:absolute;top:12px;left:12px;font-size:13px;color:var(--soft);background:#fffc;padding:4px 10px;border-radius:3px}
 h2.cat{font-size:22px;margin:4px 0 10px}
 .plats{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -46,16 +44,15 @@ footer{font-size:13px;color:var(--soft);text-align:center;padding:24px 20px 40px
 </style>
 </head>
 <body>
-<p class="note">Démo Web de Quartier : sur la table, le client scanne le QR code et voit les plats en 3D, puis sur sa table.</p>
+<p class="note">Démo Web de Quartier : sur la table, le client scanne le QR code et voit chaque plat en 3D avant de commander.</p>
 <header>
 <h1>Le Comptoir</h1>
-<p>Touchez un plat pour le voir en 3D. Sur téléphone : « Voir sur ma table ».</p>
+<p>Touchez un plat pour le voir en 3D, sous tous les angles.</p>
 </header>
 <main>
 <section class="scene" aria-label="Plat en 3D">
-<model-viewer id="mv" src="plats/cote-boeuf.glb" alt="Côte de bœuf en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" camera-orbit="30deg 60deg auto">
+<model-viewer id="mv" src="plats/cote-boeuf.glb" alt="Côte de bœuf en 3D" camera-controls touch-action="pan-y" auto-rotate rotation-per-second="18deg" shadow-intensity="1" exposure="1.05" camera-orbit="30deg 60deg auto">
 <span class="aide">Glissez pour tourner, pincez pour zoomer</span>
-<button class="ar" slot="ar-button">Voir sur ma table</button>
 </model-viewer>
 <div class="info"><h2 id="n"></h2><p class="prix" id="px"></p><p class="d" id="ds"></p></div>
 </section>
